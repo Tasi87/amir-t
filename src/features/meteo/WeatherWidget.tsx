@@ -3,9 +3,10 @@
 // Imports
 import { useState, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { WeatherData } from "./types";
+import { ForecastDay, WeatherData } from "./types";
 import Image from "next/image";
 import LocationMap from "@/components/LocationMap";
+import Forecast from "./Forecast";
 //-------------------------------
 
 // WeatherWidget component
@@ -17,6 +18,8 @@ export default function WeatherWidget() {
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
+  const [forecast, setForecast] = useState<ForecastDay[]>([]);
+  const [dayCount, setDayCount] = useState<3 | 5>(5);
 
   useEffect(() => {
     const stored = localStorage.getItem("meteo-history");
@@ -31,21 +34,28 @@ export default function WeatherWidget() {
     setError(false);
     setWeather(null);
 
-    const res = await fetch(
-      `/api/weather?city=${encodeURIComponent(cityName)}&lang=${locale}`,
-    );
+    const [weatherRes, forecastRes] = await Promise.all([
+      fetch(`/api/weather?city=${encodeURIComponent(cityName)}&lang=${locale}`),
+      fetch(
+        `/api/forecast?city=${encodeURIComponent(cityName)}&lang=${locale}`,
+      ),
+    ]);
 
-    if (!res.ok) {
+    if (!weatherRes.ok) {
       setError(true);
       setLoading(false);
       return;
     }
 
-    const data: WeatherData = await res.json();
+    const data: WeatherData = await weatherRes.json();
     setWeather({ ...data, city: cityName });
     addToHistory(cityName);
     setLoading(false);
     setCity("");
+
+    if (forecastRes.ok) {
+      setForecast(await forecastRes.json());
+    }
   }
 
   function handleSearch(event: React.FormEvent) {
@@ -128,6 +138,33 @@ export default function WeatherWidget() {
           </div>
           <div className="min-w-70 flex-1 max-[550px]:w-full">
             <LocationMap lat={weather.lat} lon={weather.lon} />
+            {forecast.length > 0 && (
+              <>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setDayCount(3)}
+                    className={
+                      dayCount === 3
+                        ? "rounded-md bg-indigo-600 px-3 py-1 text-xs font-semibold text-white"
+                        : "rounded-md border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-400"
+                    }
+                  >
+                    3 {t("days")}
+                  </button>
+                  <button
+                    onClick={() => setDayCount(5)}
+                    className={
+                      dayCount === 5
+                        ? "rounded-md bg-indigo-600 px-3 py-1 text-xs font-semibold text-white"
+                        : "rounded-md border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:text-slate-400"
+                    }
+                  >
+                    5 {t("days")}
+                  </button>
+                </div>
+                <Forecast days={forecast} dayCount={dayCount} />
+              </>
+            )}
           </div>
         </div>
       )}

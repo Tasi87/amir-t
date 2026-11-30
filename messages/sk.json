@@ -29,7 +29,9 @@
         "placeholder": "Zadaj mesto...",
         "search": "Hľadať",
         "loading": "Načítavam...",
-        "notFound": "Mesto sa nenašlo"
+        "notFound": "Mesto sa nenašlo",
+        "forecastTitle": "Predpoveď",
+        "days": "dni"
       },
       "guestbook": {
         "title": "Návštevná kniha",

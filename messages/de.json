@@ -29,7 +29,9 @@
         "placeholder": "Stadt eingeben...",
         "search": "Suchen",
         "loading": "Lädt...",
-        "notFound": "Stadt nicht gefunden"
+        "notFound": "Stadt nicht gefunden",
+        "forecastTitle": "Vorhersage",
+        "days": "Tage"
       },
 
       "guestbook": {

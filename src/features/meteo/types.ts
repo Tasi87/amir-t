@@ -6,3 +6,11 @@ export type WeatherData = {
   lat: number;
   lon: number;
 };
+
+export type ForecastDay = {
+  date: string;
+  minTemp: number;
+  maxTemp: number;
+  description: string;
+  icon: string;
+};

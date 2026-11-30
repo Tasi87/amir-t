@@ -3,6 +3,12 @@ import { NextResponse } from "next/server";
 import type { ForecastDay } from "@/features/meteo/types";
 //---------------------
 
+type ForecastEntry = {
+  dt_txt: string;
+  main: { temp_min: number; temp_max: number };
+  weather: { description: string; icon: string }[];
+};
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const city = searchParams.get("city");
@@ -22,9 +28,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ message: "Weather request failed" }, { status });
   }
 
-  const data = await res.json();
+  const data: { list: ForecastEntry[] } = await res.json();
 
-  const grouped: Record<string, typeof data.list> = {};
+  const grouped: Record<string, ForecastEntry[]> = {};
 
   for (const entry of data.list) {
     const data = entry.dt_txt.split(" ")[0];

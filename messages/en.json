@@ -31,7 +31,9 @@
         "loading": "Loading...",
         "notFound": "City not found",
         "forecastTitle": "Forecast",
-        "days": "days"
+        "days": "days",
+        "removeFromHistory": "Remove from history",
+        "clearHistory": "Clear history"
       },
 
       "guestbook": {

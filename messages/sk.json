@@ -31,7 +31,9 @@
         "loading": "Načítavam...",
         "notFound": "Mesto sa nenašlo",
         "forecastTitle": "Predpoveď",
-        "days": "dni"
+        "days": "dni",
+        "removeFromHistory": "Odstrániť z histórie",
+        "clearHistory": "Vymazať históriu"
       },
       "guestbook": {
         "title": "Návštevná kniha",

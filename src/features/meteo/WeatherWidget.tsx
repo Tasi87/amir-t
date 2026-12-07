@@ -7,6 +7,7 @@ import { ForecastDay, WeatherData } from "./types";
 import Image from "next/image";
 import LocationMap from "@/components/LocationMap";
 import Forecast from "./Forecast";
+import { X } from "lucide-react";
 //-------------------------------
 
 // WeatherWidget component
@@ -75,20 +76,64 @@ export default function WeatherWidget() {
     });
   }
 
+  function removeFromHistory(cityName: string) {
+    const updated = history.filter((c) => c !== cityName);
+    setHistory(updated);
+    localStorage.setItem("meteo-history", JSON.stringify(updated));
+
+    if (
+      weather &&
+      weather.city.toLocaleLowerCase() === cityName.toLocaleLowerCase()
+    ) {
+      resetResult();
+    }
+  }
+
+  function clearHistory() {
+    setHistory([]);
+    localStorage.removeItem("meteo-history");
+    resetResult();
+  }
+
+  function resetResult() {
+    setWeather(null);
+    setForecast([]);
+    setError(false);
+  }
+
   return (
     <div>
       {history.length > 0 && (
-        <div className="mb-6 flex flex-wrap gap-2">
-          {history.map((item) => (
-            <button
-              key={item}
-              onClick={() => search(item)}
-              className="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-indigo-600 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-400 dark:hover:border-indigo-400 dark:hover:text-indigo-400"
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+        <>
+          <ul className="mb-2 flex flex-wrap gap-2">
+            {history.map((item) => (
+              <li
+                key={item}
+                className="flex items-center rounded-full border border-slate-300 text-xs font-medium text-slate-600 transition hover:border-indigo-600 dark:border-slate-700 dark:text-slate-400 dark:hover:border-indigo-400"
+              >
+                <button
+                  onClick={() => search(item)}
+                  className="rounded-l-full py-1 pr-1.5 pl-3 hover:text-indigo-600 dark:hover:text-indigo-400"
+                >
+                  {item}
+                </button>
+                <button
+                  onClick={() => removeFromHistory(item)}
+                  aria-label={t("removeFromHistory")}
+                  className="rounded-r-full py-1 pr-2 pl-1 hover:text-red-600 dark:hover:text-red-400"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            onClick={clearHistory}
+            className="mb-6 text-xs font-medium text-slate-400 transition hover:text-red-600 dark:text-slate-500 dark:hover:text-red-400"
+          >
+            {t("clearHistory")}
+          </button>
+        </>
       )}
       <form onSubmit={handleSearch} className="mb-6 flex gap-2">
         <input
@@ -123,6 +168,7 @@ export default function WeatherWidget() {
               alt={weather.description}
               width={64}
               height={64}
+              unoptimized
             />
             <div>
               <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -140,7 +186,7 @@ export default function WeatherWidget() {
             <LocationMap lat={weather.lat} lon={weather.lon} />
             {forecast.length > 0 && (
               <>
-                <div className="flex gap-2">
+                <div className="mt-4 flex gap-2">
                   <button
                     onClick={() => setDayCount(3)}
                     className={

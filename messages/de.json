@@ -31,7 +31,9 @@
         "loading": "Lädt...",
         "notFound": "Stadt nicht gefunden",
         "forecastTitle": "Vorhersage",
-        "days": "Tage"
+        "days": "Tage",
+        "removeFromHistory": "Aus Verlauf entfernen",
+        "clearHistory": "Verlauf löschen"
       },
 
       "guestbook": {

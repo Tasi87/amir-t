@@ -33,7 +33,13 @@
         "forecastTitle": "Predpoveď",
         "days": "dni",
         "removeFromHistory": "Odstrániť z histórie",
-        "clearHistory": "Vymazať históriu"
+        "clearHistory": "Vymazať históriu",
+        "feelsLike": "Pocitová teplota",
+        "humidity": "Vlhkosť",
+        "wind": "Vietor",
+        "pressure": "Tlak",
+        "sunrise": "Východ slnka",
+        "sunset": "Západ slnka"
       },
       "guestbook": {
         "title": "Návštevná kniha",

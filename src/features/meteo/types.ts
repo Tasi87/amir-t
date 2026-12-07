@@ -1,10 +1,17 @@
 export type WeatherData = {
   city: string;
   temperature: number;
+  feelsLike: number;
   description: string;
   icon: string;
   lat: number;
   lon: number;
+  humidity: number;
+  pressure: number;
+  windSpeed: number;
+  sunrise: number;
+  sunset: number;
+  timezone: number;
 };
 
 export type ForecastDay = {

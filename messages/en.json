@@ -33,7 +33,13 @@
         "forecastTitle": "Forecast",
         "days": "days",
         "removeFromHistory": "Remove from history",
-        "clearHistory": "Clear history"
+        "clearHistory": "Clear history",
+        "feelsLike": "Feels like",
+        "humidity": "Humidity",
+        "wind": "Wind",
+        "pressure": "Pressure",
+        "sunrise": "Sunrise",
+        "sunset": "Sunset"
       },
 
       "guestbook": {

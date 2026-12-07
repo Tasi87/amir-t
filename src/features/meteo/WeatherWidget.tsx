@@ -7,8 +7,18 @@ import { ForecastDay, WeatherData } from "./types";
 import Image from "next/image";
 import LocationMap from "@/components/LocationMap";
 import Forecast from "./Forecast";
-import { X } from "lucide-react";
-//-------------------------------
+import {
+  X,
+  Thermometer,
+  Droplets,
+  Wind,
+  Gauge,
+  Sunrise,
+  Sunset,
+} from "lucide-react";
+import WeatherDetail from "./WeatherDetail";
+import { formatCityTime } from "./utils";
+//----------------------------------------
 
 // WeatherWidget component
 export default function WeatherWidget() {
@@ -162,25 +172,63 @@ export default function WeatherWidget() {
       )}
       {weather && (
         <div className="flex flex-wrap gap-4 rounded-lg border border-slate-200 p-5 dark:border-slate-800">
-          <div className="flex shrink-0 items-center gap-4">
-            <Image
-              src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
-              alt={weather.description}
-              width={64}
-              height={64}
-              unoptimized
-            />
-            <div>
-              <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                {weather.city}
-              </p>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                {weather.description}
-              </p>
-              <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-                {weather.temperature}°C
-              </p>
+          <div className="flex shrink-0 flex-col gap-4">
+            <div className="flex items-center gap-4">
+              <Image
+                src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
+                alt={weather.description}
+                width={64}
+                height={64}
+                unoptimized
+              />
+              <div>
+                <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  {weather.city}
+                </p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  {weather.description}
+                </p>
+                <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+                  {weather.temperature}°C
+                </p>
+              </div>
             </div>
+            <ul className="min-w-56 space-y-2">
+              <WeatherDetail
+                icon={Thermometer}
+                label={t("feelsLike")}
+                value={`${weather.feelsLike}°C`}
+              />
+              <WeatherDetail
+                icon={Droplets}
+                label={t("humidity")}
+                value={`${weather.humidity} %`}
+              />
+              <WeatherDetail
+                icon={Wind}
+                label={t("wind")}
+                value={`${weather.windSpeed} km/h`}
+              />
+              <WeatherDetail
+                icon={Gauge}
+                label={t("pressure")}
+                value={`${weather.pressure} hPa`}
+              />
+              <WeatherDetail
+                icon={Sunrise}
+                label={t("sunrise")}
+                value={formatCityTime(
+                  weather.sunrise,
+                  weather.timezone,
+                  locale,
+                )}
+              />
+              <WeatherDetail
+                icon={Sunset}
+                label={t("sunset")}
+                value={formatCityTime(weather.sunset, weather.timezone, locale)}
+              />
+            </ul>
           </div>
           <div className="min-w-70 flex-1 max-[550px]:w-full">
             <LocationMap lat={weather.lat} lon={weather.lon} />

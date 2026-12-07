@@ -33,7 +33,13 @@
         "forecastTitle": "Vorhersage",
         "days": "Tage",
         "removeFromHistory": "Aus Verlauf entfernen",
-        "clearHistory": "Verlauf löschen"
+        "clearHistory": "Verlauf löschen",
+        "feelsLike": "Gefühlt",
+        "humidity": "Luftfeuchtigkeit",
+        "wind": "Wind",
+        "pressure": "Luftdruck",
+        "sunrise": "Sonnenaufgang",
+        "sunset": "Sonnenuntergang"
       },
 
       "guestbook": {

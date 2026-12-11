@@ -47,8 +47,8 @@ export async function GET(request: Request) {
 
       return {
         date,
-        minTemp: Math.round(Math.min(...temps)),
-        maxTemp: Math.round(Math.max(...temps)),
+        minTemp: Math.min(...temps),
+        maxTemp: Math.max(...temps),
         description: midday.weather[0].description,
         icon: midday.weather[0].icon,
       };

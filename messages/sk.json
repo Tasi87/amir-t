@@ -39,7 +39,8 @@
         "wind": "Vietor",
         "pressure": "Tlak",
         "sunrise": "Východ slnka",
-        "sunset": "Západ slnka"
+        "sunset": "Západ slnka",
+        "unitLabel": "Jednotka teploty"
       },
       "guestbook": {
         "title": "Návštevná kniha",

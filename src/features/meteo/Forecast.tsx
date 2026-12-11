@@ -2,15 +2,17 @@
 
 // Imports
 import { useLocale, useTranslations } from "next-intl";
-import type { ForecastDay } from "./types";
+import type { ForecastDay, Unit } from "./types";
+import { convertTemp } from "./utils";
 //------------------
 
 type Props = {
   days: ForecastDay[];
   dayCount: 3 | 5;
+  unit: Unit;
 };
 
-export default function Forecast({ days, dayCount }: Props) {
+export default function Forecast({ days, dayCount, unit }: Props) {
   const t = useTranslations("portfolio.projects.meteo");
   const locale = useLocale();
   const visibleDays = days.slice(0, dayCount);
@@ -37,10 +39,10 @@ export default function Forecast({ days, dayCount }: Props) {
               className="h-10 w-10"
             />
             <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {day.maxTemp}°
+              {convertTemp(day.maxTemp, unit)}°
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              {day.minTemp}°
+              {convertTemp(day.minTemp, unit)}°
             </span>
           </div>
         ))}

@@ -39,7 +39,8 @@
         "wind": "Wind",
         "pressure": "Luftdruck",
         "sunrise": "Sonnenaufgang",
-        "sunset": "Sonnenuntergang"
+        "sunset": "Sonnenuntergang",
+        "unitLabel": "Temperatureinheit"
       },
 
       "guestbook": {

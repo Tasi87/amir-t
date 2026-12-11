@@ -8,7 +8,7 @@ export type WeatherData = {
   lon: number;
   humidity: number;
   pressure: number;
-  windSpeed: number;
+  windSpeed: number; // m/s
   sunrise: number;
   sunset: number;
   timezone: number;
@@ -21,3 +21,5 @@ export type ForecastDay = {
   description: string;
   icon: string;
 };
+
+export type Unit = "C" | "F";

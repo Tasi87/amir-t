@@ -29,15 +29,15 @@ export async function GET(request: Request) {
 
   const weather: WeatherData = {
     city: data.name,
-    temperature: Math.round(data.main.temp),
-    feelsLike: Math.round(data.main.feels_like),
+    temperature: data.main.temp,
+    feelsLike: data.main.feels_like,
     description: data.weather[0].description,
     icon: data.weather[0].icon,
     lat: data.coord.lat,
     lon: data.coord.lon,
     humidity: data.main.humidity,
     pressure: data.main.pressure,
-    windSpeed: Math.round(data.wind.speed * 3.6), // Convert m/s to km/h
+    windSpeed: data.wind.speed,
     sunrise: data.sys.sunrise,
     sunset: data.sys.sunset,
     timezone: data.timezone,

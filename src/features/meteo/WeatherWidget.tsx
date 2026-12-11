@@ -3,7 +3,7 @@
 // Imports
 import { useState, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ForecastDay, WeatherData } from "./types";
+import { ForecastDay, WeatherData, Unit } from "./types";
 import Image from "next/image";
 import LocationMap from "@/components/LocationMap";
 import Forecast from "./Forecast";
@@ -17,7 +17,8 @@ import {
   Sunset,
 } from "lucide-react";
 import WeatherDetail from "./WeatherDetail";
-import { formatCityTime } from "./utils";
+import { formatCityTime, convertTemp, convertWind } from "./utils";
+import UnitToggle from "./UnitToggle";
 //----------------------------------------
 
 // WeatherWidget component
@@ -31,13 +32,25 @@ export default function WeatherWidget() {
   const [history, setHistory] = useState<string[]>([]);
   const [forecast, setForecast] = useState<ForecastDay[]>([]);
   const [dayCount, setDayCount] = useState<3 | 5>(5);
+  const [unit, setUnit] = useState<Unit>("C");
 
   useEffect(() => {
-    const stored = localStorage.getItem("meteo-history");
-    if (stored) {
+    const storedHistory = localStorage.getItem("meteo-history");
+    if (storedHistory) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setHistory(JSON.parse(stored));
+      setHistory(JSON.parse(storedHistory));
     }
+
+    const storedUnit = localStorage.getItem("meteo-unit");
+    if (storedUnit === "C" || storedUnit === "F") {
+      setUnit(storedUnit);
+    }
+
+    const lastCity = localStorage.getItem("meteo-last");
+    if (lastCity) {
+      search(lastCity);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function search(cityName: string) {
@@ -60,6 +73,7 @@ export default function WeatherWidget() {
 
     const data: WeatherData = await weatherRes.json();
     setWeather({ ...data, city: cityName });
+    localStorage.setItem("meteo-last", cityName);
     addToHistory(cityName);
     setLoading(false);
     setCity("");
@@ -109,33 +123,51 @@ export default function WeatherWidget() {
     setWeather(null);
     setForecast([]);
     setError(false);
+    localStorage.removeItem("meteo-last");
   }
+
+  function changeUnit(newUnit: Unit) {
+    setUnit(newUnit);
+    localStorage.setItem("meteo-unit", newUnit);
+  }
+
+  const windLabel = unit === "F" ? "mph" : "km/h";
 
   return (
     <div>
       {history.length > 0 && (
         <>
           <ul className="mb-2 flex flex-wrap gap-2">
-            {history.map((item) => (
-              <li
-                key={item}
-                className="flex items-center rounded-full border border-slate-300 text-xs font-medium text-slate-600 transition hover:border-indigo-600 dark:border-slate-700 dark:text-slate-400 dark:hover:border-indigo-400"
-              >
-                <button
-                  onClick={() => search(item)}
-                  className="rounded-l-full py-1 pr-1.5 pl-3 hover:text-indigo-600 dark:hover:text-indigo-400"
+            {history.map((item) => {
+              const isActive =
+                weather?.city.toLocaleLowerCase() === item.toLocaleLowerCase();
+
+              return (
+                <li
+                  key={item}
+                  className={`flex items-center rounded-full border text-xs font-medium transition ${
+                    isActive
+                      ? "border-indigo-600 bg-indigo-50 text-indigo-700 dark:border-indigo-400 dark:bg-indigo-950 dark:text-indigo-300"
+                      : "border-slate-300 text-slate-600 hover:border-indigo-600 dark:border-slate-700 dark:text-slate-400 dark:hover:border-indigo-400"
+                  }`}
                 >
-                  {item}
-                </button>
-                <button
-                  onClick={() => removeFromHistory(item)}
-                  aria-label={t("removeFromHistory")}
-                  className="rounded-r-full py-1 pr-2 pl-1 hover:text-red-600 dark:hover:text-red-400"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </li>
-            ))}
+                  <button
+                    onClick={() => search(item)}
+                    aria-current={isActive ? "true" : undefined}
+                    className="rounded-l-full py-1 pr-1.5 pl-3 hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    {item}
+                  </button>
+                  <button
+                    onClick={() => removeFromHistory(item)}
+                    aria-label={t("removeFromHistory")}
+                    className="rounded-r-full py-1 pr-2 pl-1 hover:text-red-600 dark:hover:text-red-400"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </li>
+              );
+            })}
           </ul>
           <button
             onClick={clearHistory}
@@ -160,6 +192,7 @@ export default function WeatherWidget() {
           {t("search")}
         </button>
       </form>
+      <UnitToggle unit={unit} onChange={changeUnit} />
       {loading && (
         <p className="text-sm text-slate-500 dark:text-slate-400">
           {t("loading")}
@@ -189,7 +222,7 @@ export default function WeatherWidget() {
                   {weather.description}
                 </p>
                 <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-                  {weather.temperature}°C
+                  {convertTemp(weather.temperature, unit)}°{unit}
                 </p>
               </div>
             </div>
@@ -197,7 +230,7 @@ export default function WeatherWidget() {
               <WeatherDetail
                 icon={Thermometer}
                 label={t("feelsLike")}
-                value={`${weather.feelsLike}°C`}
+                value={`${convertTemp(weather.feelsLike, unit)}°${unit}`}
               />
               <WeatherDetail
                 icon={Droplets}
@@ -207,7 +240,7 @@ export default function WeatherWidget() {
               <WeatherDetail
                 icon={Wind}
                 label={t("wind")}
-                value={`${weather.windSpeed} km/h`}
+                value={`${convertWind(weather.windSpeed, unit)} ${windLabel}`}
               />
               <WeatherDetail
                 icon={Gauge}
@@ -256,7 +289,7 @@ export default function WeatherWidget() {
                     5 {t("days")}
                   </button>
                 </div>
-                <Forecast days={forecast} dayCount={dayCount} />
+                <Forecast days={forecast} dayCount={dayCount} unit={unit} />
               </>
             )}
           </div>

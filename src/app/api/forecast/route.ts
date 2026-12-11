@@ -1,12 +1,17 @@
 // Imports
 import { NextResponse } from "next/server";
-import type { ForecastDay } from "@/features/meteo/types";
+import type { ForecastDay, HourlyPoint } from "@/features/meteo/types";
 import { buildLocationQuery } from "@/features/meteo/locationQuery";
 //---------------------
 
 type ForecastEntry = {
+  dt: number;
   dt_txt: string;
-  main: { temp_min: number; temp_max: number };
+  main: {
+    temp: number;
+    temp_min: number;
+    temp_max: number;
+  };
   weather: { description: string; icon: string }[];
 };
 
@@ -58,5 +63,10 @@ export async function GET(request: Request) {
       };
     });
 
-  return NextResponse.json(forecast);
+  const hourly: HourlyPoint[] = data.list.slice(0, 8).map((entry) => ({
+    time: entry.dt,
+    temp: entry.main.temp,
+  }));
+
+  return NextResponse.json({ daily: forecast, hourly });
 }

@@ -43,7 +43,9 @@
         "unitLabel": "Temperatureinheit",
         "useMyLocation": "Meinen Standort verwenden",
         "locationDenied": "Der Standortzugriff wurde verweigert. Erlaube ihn in den Browsereinstellungen.",
-        "locationUnavailable": "Standort konnte nicht ermittelt werden."
+        "locationUnavailable": "Standort konnte nicht ermittelt werden.",
+        "chartTitle": "Temperatur in den nächsten 24 Stunden",
+        "temperature": "Temperatur"
       },
 
       "guestbook": {

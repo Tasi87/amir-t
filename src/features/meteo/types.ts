@@ -23,3 +23,13 @@ export type ForecastDay = {
 };
 
 export type Unit = "C" | "F";
+
+export type HourlyPoint = {
+  time: number; // unix seconds (UTC)
+  temp: number; // °C
+};
+
+export type ForecastResponse = {
+  daily: ForecastDay[];
+  hourly: HourlyPoint[];
+};

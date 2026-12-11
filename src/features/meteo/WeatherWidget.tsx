@@ -3,7 +3,13 @@
 // Imports
 import { useState, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ForecastDay, WeatherData, Unit } from "./types";
+import type {
+  WeatherData,
+  ForecastDay,
+  ForecastResponse,
+  HourlyPoint,
+  Unit,
+} from "./types";
 import Image from "next/image";
 import LocationMap from "@/components/LocationMap";
 import Forecast from "./Forecast";
@@ -20,6 +26,7 @@ import {
 import WeatherDetail from "./WeatherDetail";
 import { formatCityTime, convertTemp, convertWind } from "./utils";
 import UnitToggle from "./UnitToggle";
+import TemperatureChart from "./TemperatureChart";
 //----------------------------------------
 
 // WeatherWidget component
@@ -38,6 +45,7 @@ export default function WeatherWidget() {
   const [geoError, setGeoError] = useState<"denied" | "unavailable" | null>(
     null,
   );
+  const [hourly, setHourly] = useState<HourlyPoint[]>([]);
 
   useEffect(() => {
     const storedHistory = localStorage.getItem("meteo-history");
@@ -63,6 +71,7 @@ export default function WeatherWidget() {
     setGeoError(null);
     setWeather(null);
     setForecast([]);
+    setHourly([]);
 
     const [weatherRes, forecastRes] = await Promise.all([
       fetch(`/api/weather?${query}&lang=${locale}`),
@@ -82,9 +91,10 @@ export default function WeatherWidget() {
     addToHistory(name);
 
     if (forecastRes.ok) {
-      setForecast(await forecastRes.json());
+      const forecastData: ForecastResponse = await forecastRes.json();
+      setForecast(forecastData.daily);
+      setHourly(forecastData.hourly);
     }
-
     setLoading(false);
     setCity("");
   }
@@ -162,6 +172,7 @@ export default function WeatherWidget() {
     setForecast([]);
     setError(false);
     localStorage.removeItem("meteo-last");
+    setHourly([]);
   }
 
   function changeUnit(newUnit: Unit) {
@@ -283,6 +294,13 @@ export default function WeatherWidget() {
                 </p>
               </div>
             </div>
+            {hourly.length > 0 && (
+              <TemperatureChart
+                points={hourly}
+                unit={unit}
+                timezone={weather.timezone}
+              />
+            )}
             <ul className="min-w-56 space-y-2">
               <WeatherDetail
                 icon={Thermometer}

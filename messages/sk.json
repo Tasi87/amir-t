@@ -43,7 +43,9 @@
         "unitLabel": "Jednotka teploty",
         "useMyLocation": "Použiť moju polohu",
         "locationDenied": "Prístup k polohe bol zamietnutý. Povoľ ho v nastaveniach prehliadača.",
-        "locationUnavailable": "Polohu sa nepodarilo zistiť."
+        "locationUnavailable": "Polohu sa nepodarilo zistiť.",
+        "chartTitle": "Teplota v najbližších 24 hodinách",
+        "temperature": "Teplota"
       },
       "guestbook": {
         "title": "Návštevná kniha",

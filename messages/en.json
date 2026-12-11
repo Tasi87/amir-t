@@ -43,7 +43,9 @@
         "unitLabel": "Temperature unit",
         "useMyLocation": "Use my location",
         "locationDenied": "Location access was denied. Allow it in your browser settings.",
-        "locationUnavailable": "Could not determine your location."
+        "locationUnavailable": "Could not determine your location.",
+        "chartTitle": "Temperature over the next 24 hours",
+        "temperature": "Temperature"
       },
 
       "guestbook": {

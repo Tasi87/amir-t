@@ -1,7 +1,7 @@
 "use client";
 
 // Imports
-import { useState, useEffect } from "react";
+import { useState, useEffect, useEffectEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type {
   WeatherData,
@@ -47,6 +47,13 @@ export default function WeatherWidget() {
   );
   const [hourly, setHourly] = useState<HourlyPoint[]>([]);
 
+  const restoreLastCity = useEffectEvent(() => {
+    const lastCity = localStorage.getItem("meteo-last");
+    if (lastCity) {
+      search(lastCity);
+    }
+  });
+
   useEffect(() => {
     const storedHistory = localStorage.getItem("meteo-history");
     if (storedHistory) {
@@ -59,10 +66,7 @@ export default function WeatherWidget() {
       setUnit(storedUnit);
     }
 
-    const lastCity = localStorage.getItem("meteo-last");
-    if (lastCity) {
-      search(lastCity);
-    }
+    restoreLastCity();
   }, []);
 
   async function loadWeather(query: string, displayName?: string) {

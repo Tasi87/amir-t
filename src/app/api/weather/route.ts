@@ -1,24 +1,25 @@
 // Imports
 import { NextResponse } from "next/server";
 import type { WeatherData } from "@/features/meteo/types";
+import { buildLocationQuery } from "@/features/meteo/locationQuery";
 //-------------------------------
 
 // API route handler
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const city = searchParams.get("city");
-  const lang = searchParams.get("lang") ?? "en";
+  const location = buildLocationQuery(searchParams);
+  const lang = encodeURIComponent(searchParams.get("lang") ?? "en");
 
-  if (!city) {
+  if (!location) {
     return NextResponse.json(
-      { error: "City parameter is required" },
+      { error: "Location parameter is required" },
       { status: 400 },
     );
   }
 
   const apiKey = process.env.OPENWEATHER_API_KEY;
   const res = await fetch(
-    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=${lang}`,
+    `https://api.openweathermap.org/data/2.5/weather?${location}&appid=${apiKey}&units=metric&lang=${lang}`,
   );
 
   if (!res.ok) {

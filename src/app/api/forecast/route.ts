@@ -1,6 +1,7 @@
 // Imports
 import { NextResponse } from "next/server";
 import type { ForecastDay } from "@/features/meteo/types";
+import { buildLocationQuery } from "@/features/meteo/locationQuery";
 //---------------------
 
 type ForecastEntry = {
@@ -11,16 +12,19 @@ type ForecastEntry = {
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const city = searchParams.get("city");
-  const lang = searchParams.get("lang") ?? "en";
+  const location = buildLocationQuery(searchParams);
+  const lang = encodeURIComponent(searchParams.get("lang") ?? "en");
 
-  if (!city) {
-    return NextResponse.json({ message: "City is required" }, { status: 400 });
+  if (!location) {
+    return NextResponse.json(
+      { message: "Location is required" },
+      { status: 400 },
+    );
   }
 
   const apiKey = process.env.OPENWEATHER_API_KEY;
   const res = await fetch(
-    `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=${lang}`,
+    `https://api.openweathermap.org/data/2.5/forecast?${location}&appid=${apiKey}&units=metric&lang=${lang}`,
   );
 
   if (!res.ok) {

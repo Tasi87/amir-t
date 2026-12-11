@@ -40,7 +40,10 @@
         "pressure": "Luftdruck",
         "sunrise": "Sonnenaufgang",
         "sunset": "Sonnenuntergang",
-        "unitLabel": "Temperatureinheit"
+        "unitLabel": "Temperatureinheit",
+        "useMyLocation": "Meinen Standort verwenden",
+        "locationDenied": "Der Standortzugriff wurde verweigert. Erlaube ihn in den Browsereinstellungen.",
+        "locationUnavailable": "Standort konnte nicht ermittelt werden."
       },
 
       "guestbook": {

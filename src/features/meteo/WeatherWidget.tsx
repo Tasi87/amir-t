@@ -9,6 +9,7 @@ import LocationMap from "@/components/LocationMap";
 import Forecast from "./Forecast";
 import {
   X,
+  LocateFixed,
   Thermometer,
   Droplets,
   Wind,
@@ -33,6 +34,10 @@ export default function WeatherWidget() {
   const [forecast, setForecast] = useState<ForecastDay[]>([]);
   const [dayCount, setDayCount] = useState<3 | 5>(5);
   const [unit, setUnit] = useState<Unit>("C");
+  const [locating, setLocating] = useState(false);
+  const [geoError, setGeoError] = useState<"denied" | "unavailable" | null>(
+    null,
+  );
 
   useEffect(() => {
     const storedHistory = localStorage.getItem("meteo-history");
@@ -50,19 +55,18 @@ export default function WeatherWidget() {
     if (lastCity) {
       search(lastCity);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function search(cityName: string) {
+  async function loadWeather(query: string, displayName?: string) {
     setLoading(true);
     setError(false);
+    setGeoError(null);
     setWeather(null);
+    setForecast([]);
 
     const [weatherRes, forecastRes] = await Promise.all([
-      fetch(`/api/weather?city=${encodeURIComponent(cityName)}&lang=${locale}`),
-      fetch(
-        `/api/forecast?city=${encodeURIComponent(cityName)}&lang=${locale}`,
-      ),
+      fetch(`/api/weather?${query}&lang=${locale}`),
+      fetch(`/api/forecast?${query}&lang=${locale}`),
     ]);
 
     if (!weatherRes.ok) {
@@ -72,21 +76,55 @@ export default function WeatherWidget() {
     }
 
     const data: WeatherData = await weatherRes.json();
-    setWeather({ ...data, city: cityName });
-    localStorage.setItem("meteo-last", cityName);
-    addToHistory(cityName);
-    setLoading(false);
-    setCity("");
+    const name = displayName ?? data.city;
+    setWeather({ ...data, city: name });
+    localStorage.setItem("meteo-last", name);
+    addToHistory(name);
 
     if (forecastRes.ok) {
       setForecast(await forecastRes.json());
     }
+
+    setLoading(false);
+    setCity("");
+  }
+
+  function search(cityName: string) {
+    loadWeather(`city=${encodeURIComponent(cityName)}`, cityName);
+  }
+
+  function searchByCoords(lat: number, lon: number) {
+    loadWeather(`lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
   }
 
   function handleSearch(event: React.FormEvent) {
     event.preventDefault();
     if (!city.trim()) return;
     search(city.trim());
+  }
+
+  function handleLocate() {
+    if (!("geolocation" in navigator)) {
+      setGeoError("unavailable");
+      return;
+    }
+
+    setGeoError(null);
+    setLocating(true);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocating(false);
+        searchByCoords(position.coords.latitude, position.coords.longitude);
+      },
+      (err) => {
+        setLocating(false);
+        setGeoError(
+          err.code === err.PERMISSION_DENIED ? "denied" : "unavailable",
+        );
+      },
+      { timeout: 10000, maximumAge: 5 * 60 * 1000 },
+    );
   }
 
   function addToHistory(cityName: string) {
@@ -186,12 +224,31 @@ export default function WeatherWidget() {
           className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         />
         <button
+          type="button"
+          onClick={handleLocate}
+          disabled={locating}
+          aria-label={t("useMyLocation")}
+          title={t("useMyLocation")}
+          className="rounded-lg border border-slate-300 px-3 text-slate-600 transition hover:border-indigo-600 hover:text-indigo-600 disabled:opacity-50 dark:border-slate-700 dark:text-slate-400 dark:hover:border-indigo-400 dark:hover:text-indigo-400"
+        >
+          <LocateFixed
+            className={`h-4 w-4 ${locating ? "animate-pulse" : ""}`}
+          />
+        </button>
+        <button
           type="submit"
           className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
         >
           {t("search")}
         </button>
       </form>
+      {geoError && (
+        <p role="alert" className="mb-4 text-sm text-red-600 dark:text-red-400">
+          {geoError === "denied"
+            ? t("locationDenied")
+            : t("locationUnavailable")}
+        </p>
+      )}
       <UnitToggle unit={unit} onChange={changeUnit} />
       {loading && (
         <p className="text-sm text-slate-500 dark:text-slate-400">

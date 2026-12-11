@@ -40,7 +40,10 @@
         "pressure": "Tlak",
         "sunrise": "Východ slnka",
         "sunset": "Západ slnka",
-        "unitLabel": "Jednotka teploty"
+        "unitLabel": "Jednotka teploty",
+        "useMyLocation": "Použiť moju polohu",
+        "locationDenied": "Prístup k polohe bol zamietnutý. Povoľ ho v nastaveniach prehliadača.",
+        "locationUnavailable": "Polohu sa nepodarilo zistiť."
       },
       "guestbook": {
         "title": "Návštevná kniha",

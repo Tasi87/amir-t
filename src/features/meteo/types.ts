@@ -33,3 +33,12 @@ export type ForecastResponse = {
   daily: ForecastDay[];
   hourly: HourlyPoint[];
 };
+
+export type Suggestion = {
+  id: number;
+  name: string;
+  region: string;
+  country: string;
+  lat: number;
+  lon: number;
+};

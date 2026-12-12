@@ -9,6 +9,7 @@ import type {
   ForecastResponse,
   HourlyPoint,
   Unit,
+  Suggestion,
 } from "./types";
 import Image from "next/image";
 import LocationMap from "@/components/LocationMap";
@@ -27,6 +28,7 @@ import WeatherDetail from "./WeatherDetail";
 import { formatCityTime, convertTemp, convertWind } from "./utils";
 import UnitToggle from "./UnitToggle";
 import TemperatureChart from "./TemperatureChart";
+import CityAutocomplete from "./CityAutocomplete";
 //----------------------------------------
 
 // WeatherWidget component
@@ -109,6 +111,13 @@ export default function WeatherWidget() {
 
   function searchByCoords(lat: number, lon: number) {
     loadWeather(`lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
+  }
+
+  function selectSuggestion(suggestion: Suggestion) {
+    loadWeather(
+      `lat=${suggestion.lat.toFixed(2)}&lon=${suggestion.lon.toFixed(2)}`,
+      suggestion.name,
+    );
   }
 
   function handleSearch(event: React.FormEvent) {
@@ -231,12 +240,11 @@ export default function WeatherWidget() {
         </>
       )}
       <form onSubmit={handleSearch} className="mb-6 flex gap-2">
-        <input
-          type="text"
+        <CityAutocomplete
           value={city}
-          onChange={(e) => setCity(e.target.value)}
+          onChange={setCity}
+          onSelect={selectSuggestion}
           placeholder={t("placeholder")}
-          className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         />
         <button
           type="button"

@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import type { WeatherData } from "@/features/meteo/types";
 import { buildLocationQuery } from "@/features/meteo/locationQuery";
+import { CACHE_SECONDS } from "@/features/meteo/cache";
 //-------------------------------
 
 // API route handler
@@ -20,6 +21,7 @@ export async function GET(request: Request) {
   const apiKey = process.env.OPENWEATHER_API_KEY;
   const res = await fetch(
     `https://api.openweathermap.org/data/2.5/weather?${location}&appid=${apiKey}&units=metric&lang=${lang}`,
+    { next: { revalidate: CACHE_SECONDS.weather } },
   );
 
   if (!res.ok) {

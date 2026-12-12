@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import type { ForecastDay, HourlyPoint } from "@/features/meteo/types";
 import { buildLocationQuery } from "@/features/meteo/locationQuery";
+import { CACHE_SECONDS } from "@/features/meteo/cache";
 //---------------------
 
 type ForecastEntry = {
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
   const apiKey = process.env.OPENWEATHER_API_KEY;
   const res = await fetch(
     `https://api.openweathermap.org/data/2.5/forecast?${location}&appid=${apiKey}&units=metric&lang=${lang}`,
+    { next: { revalidate: CACHE_SECONDS.forecast } },
   );
 
   if (!res.ok) {

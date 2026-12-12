@@ -1,6 +1,7 @@
 // Imports
 import { NextResponse } from "next/server";
 import type { Suggestion } from "@/features/meteo/types";
+import { CACHE_SECONDS } from "@/features/meteo/cache";
 //---------------------------------------
 
 const LANGHUAGES = ["sk", "en", "de"];
@@ -25,7 +26,8 @@ export async function GET(request: Request) {
   }
 
   const res = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${lang}&format=json`,
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q.toLowerCase())}&count=5&language=${lang}&format=json`,
+    { next: { revalidate: CACHE_SECONDS.geocode } },
   );
 
   if (!res.ok) {

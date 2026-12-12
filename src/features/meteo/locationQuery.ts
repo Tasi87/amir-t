@@ -2,7 +2,7 @@ export function buildLocationQuery(
   searchParams: URLSearchParams,
 ): string | null {
   const city = searchParams.get("city");
-  if (city) return `q=${encodeURIComponent(city)}`;
+  if (city) return `q=${encodeURIComponent(city.trim().toLowerCase())}`;
 
   const latRaw = searchParams.get("lat");
   const lonRaw = searchParams.get("lon");

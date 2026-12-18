@@ -72,7 +72,6 @@
     "aboutTitle": "O mne",
     "about": "Som Junior Fullstack Developer, robím v NextJS a TypeScript. Absolvoval som kurzy programovania v JavaScripte, Reacte, TypeScripte, NextJS, NodeJS. Mám skúsenosti s tvorbou webových aplikácií, API a databáz. Rád sa učím nové veci a novým zručnostiam. Hľadám prácu, kde môžem rásť a zlepšovať sa ako vývojár.",
     "contactTitle": "Kontakt",
-    "contactEmail": "tasi87@gmail.com",
     "contactLocation": "Bratislava, Slovensko",
     "skillsTitle": "Zručnosti",
     "languagesTitle": "Jazyky",
@@ -113,5 +112,21 @@
     "edu5Title": "Falck Healthcare a.s.",
     "edu5Subtitle": "Kurz prvej pomoci",
     "edu5Description": ""
+  },
+  "contact": {
+    "open": "Kontaktujte ma",
+    "title": "Kontaktujte ma cez správu",
+    "intro": "Vyplňte formulár a správa mi príde priamo do schránky. Odpoviem Vám čo najskôr.",
+    "name": "Meno",
+    "email": "Váš e-mail",
+    "message": "Správa",
+    "send": "Odoslať",
+    "sending": "Odosielam...",
+    "close": "Zavrieť",
+    "privacy": "Údaje použijem len na to, aby som Vám mohol odpovedať.",
+    "successTitle": "Ďakujem, správa je odoslaná",
+    "successText": "Ozvem sa Vám na uvedený e-mail.",
+    "errorGeneric": "Správu sa nepodarilo odoslať. Skúste to prosím o chvíľu znova.",
+    "errorRateLimited": "Príliš veľa pokusov o odoslanie. Skúste to prosím neskôr."
   }
 }

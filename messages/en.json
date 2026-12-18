@@ -73,7 +73,6 @@
     "aboutTitle": "About Me",
     "about": "I am a Junior Fullstack Developer working with Next.js and TypeScript. I have completed programming courses in JavaScript, React, TypeScript, Next.js and Node.js. I have experience building web applications, APIs and databases. I enjoy learning new things and new skills. I am looking for a job where I can grow and improve as a developer.",
     "contactTitle": "Contact",
-    "contactEmail": "tasi87@gmail.com",
     "contactLocation": "Bratislava, Slovakia",
     "skillsTitle": "Skills",
     "languagesTitle": "Languages",
@@ -114,5 +113,21 @@
     "edu5Title": "Falck Healthcare a.s.",
     "edu5Subtitle": "First Aid Course",
     "edu5Description": ""
+  },
+  "contact": {
+    "open": "Contact me",
+    "title": "Contact me by message",
+    "intro": "Please fill in the form and your message will land straight in my inbox. I will reply to you as soon as possible.",
+    "name": "Name",
+    "email": "Your email",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending...",
+    "close": "Close",
+    "privacy": "I will use your details only to reply to you.",
+    "successTitle": "Thank you, your message has been sent",
+    "successText": "I will get back to you at the email address you provided.",
+    "errorGeneric": "The message could not be sent. Please try again in a moment.",
+    "errorRateLimited": "Too many attempts. Please try again later."
   }
 }

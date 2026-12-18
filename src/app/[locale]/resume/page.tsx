@@ -5,6 +5,7 @@ import SectionHeading from "@/components/resume/SectionHeading";
 import SkillBadge from "@/components/resume/SkillBadge";
 import TimelineItem from "@/components/resume/TimeLineItem";
 import Image from "next/image";
+import ContactDialog from "@/features/contact/ContactDialog";
 //-----------------------------
 
 // Resume Page Component
@@ -47,10 +48,10 @@ export default function ResumePage() {
 
             <div>
               <SectionHeading>{t("contactTitle")}</SectionHeading>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li>{t("contactEmail")}</li>
+              <ul className="mb-4 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <li>{t("contactLocation")}</li>
               </ul>
+              <ContactDialog />
             </div>
 
             <div>

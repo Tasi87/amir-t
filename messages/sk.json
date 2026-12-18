@@ -124,7 +124,7 @@
     "sending": "Odosielam...",
     "close": "Zavrieť",
     "privacy": "Údaje použijem len na to, aby som Vám mohol odpovedať.",
-    "successTitle": "Ďakujem, správa je odoslaná",
+    "successTitle": "Ďakujem, Vaša správa bola odoslaná",
     "successText": "Ozvem sa Vám na uvedený e-mail.",
     "errorGeneric": "Správu sa nepodarilo odoslať. Skúste to prosím o chvíľu znova.",
     "errorRateLimited": "Príliš veľa pokusov o odoslanie. Skúste to prosím neskôr."

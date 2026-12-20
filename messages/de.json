@@ -5,10 +5,11 @@
     "resume": "Lebenslauf"
   },
   "cookies": {
-    "message": "Diese Seite verwendet localStorage, um deinen Suchverlauf und deine Einstellungen zu speichern.",
-    "accept": "Verstanden",
+    "message": "Damit diese Seite funktioniert, speichern wir in Ihrem Browser Ihre Einstellungen (Sprache, Darstellungsmodus, Einheiten) und Ihren Suchverlauf der Wetterabfrage. Die Karte wird über den externen Dienst OpenStreetMap angezeigt, der eigene Cookies setzen kann und Ihre IP-Adresse erhält. Sie wird nur mit Ihrer Zustimmung geladen.",
+    "accept": "Zustimmen",
     "decline": "Ablehnen",
-    "mapBlocked": "Die Karte erfordert die Zustimmung zu Cookies (siehe Banner unten)"
+    "mapBlocked": "Die Karte wird erst nach Ihrer Zustimmung vom externen Dienst OpenStreetMap geladen.",
+    "mapAllow": "Karte anzeigen"
   },
   "portfolio": {
     "title": "Portfolio",

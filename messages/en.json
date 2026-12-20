@@ -5,10 +5,11 @@
     "resume": "Resume"
   },
   "cookies": {
-    "message": "This site uses localStorage to save your search history and preferences.",
-    "accept": "Got it",
+    "message": "To make this site work, we store your settings (language, display mode, units) and your weather search history in your browser. The map is provided by the external service OpenStreetMap, which may set its own cookies and receives your IP address. It is loaded only with your consent.",
+    "accept": "I agree",
     "decline": "Decline",
-    "mapBlocked": "The map requires cookie consent (see banner below)"
+    "mapBlocked": "The map is loaded from the external service OpenStreetMap only after your consent.",
+    "mapAllow": "Show map"
   },
   "portfolio": {
     "title": "Portfolio",

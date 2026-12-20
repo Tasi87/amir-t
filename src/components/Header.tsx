@@ -12,7 +12,7 @@ export default function Header() {
   const pathname = usePathname();
   const t = useTranslations("common");
   return (
-    <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <header className="border-b border-slate-200 bg-white print:hidden dark:border-slate-800 dark:bg-slate-900">
       <Container>
         <nav className="flex items-center justify-between gap-y-3 py-4 max-[430px]:flex-col max-[430px]:justify-center">
           <span className="order-1 text-lg font-semibold text-slate-900 transition dark:text-slate-100">

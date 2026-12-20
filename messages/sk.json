@@ -5,10 +5,11 @@
     "resume": "Životopis"
   },
   "cookies": {
-    "message": "Táto stránka používa localStorage na uloženie histórie vyhľadávania a tvojich preferencií.",
-    "accept": "Rozumiem",
+    "message": "Na fungovanie stránky ukladáme vo Vašom prehliadači nastavenia (jazyk, režim zobrazenia, jednotky) a históriu vyhľadávania v počasí. Mapu zobrazujeme pomocou externej služby OpenStreetMap, ktorá môže ukladať vlastné cookies a získava Vašu IP adresu. Načíta sa len s Vaším súhlasom.",
+    "accept": "Súhlasím",
     "decline": "Odmietnuť",
-    "mapBlocked": "Mapa vyžaduje súhlas s cookies (pozri banner nižšie)"
+    "mapBlocked": "Mapa sa načíta z externej služby OpenStreetMap až po Vašom súhlase.",
+    "mapAllow": "Zobraziť mapu"
   },
   "portfolio": {
     "title": "Portfólio",

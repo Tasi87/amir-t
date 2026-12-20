@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 print:min-h-0 print:bg-white dark:bg-slate-900 dark:text-slate-100">
         <CookieConsentProvider>
           <ThemeProvider>
             <NextIntlClientProvider>

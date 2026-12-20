@@ -12,7 +12,7 @@ export default function TimeLineItem({
   description,
 }: Props) {
   return (
-    <div className="relative border-l-2 border-slate-200 pl-6 pb-8 last:pb-0 dark:border-slate-800">
+    <div className="relative border-l-2 border-slate-200 pl-6 pb-8 last:pb-0 dark:border-slate-800 break-inside-avoid">
       <span className="absolute -left-1.75 top-1.5 h-3 w-3 rounded-full bg-indigo-600" />
       <p className="text-sm font-medium text-indigo-600">{period}</p>
       <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">

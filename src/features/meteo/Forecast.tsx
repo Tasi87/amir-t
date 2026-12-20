@@ -4,6 +4,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ForecastDay, Unit } from "./types";
 import { convertTemp } from "./utils";
+import Image from "next/image";
 //------------------
 
 type Props = {
@@ -26,17 +27,19 @@ export default function Forecast({ days, dayCount, unit }: Props) {
         {visibleDays.map((day) => (
           <div
             key={day.date}
-            className="flex min-w-[90px] flex-col items-center gap-1 rounded-lg border border-slate-200 p-3 dark:border-slate-800"
+            className="flex min-w-22.5 flex-col items-center gap-1 rounded-lg border border-slate-200 p-3 dark:border-slate-800"
           >
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
               {new Date(day.date).toLocaleDateString(locale, {
                 weekday: "short",
               })}
             </span>
-            <img
+            <Image
               src={`https://openweathermap.org/img/wn/${day.icon}.png`}
               alt={day.description}
-              className="h-10 w-10"
+              width={40}
+              height={40}
+              unoptimized
             />
             <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               {convertTemp(day.maxTemp, unit)}°
